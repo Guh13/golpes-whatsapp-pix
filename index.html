@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>É golpe! Proteja-se no WhatsApp e no Pix</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--fundo:#e6efea;--texto:#10231f;--balao:#fff;--marca:#0b5d4e;--sobre:#fff;--foco:#b3360f}
+body.contraste{--fundo:#000;--texto:#fff;--balao:#000;--marca:#ffe600;--sobre:#000;--foco:#fff}
+html{font-size:112.5%}
+body{margin:0;background:var(--fundo);color:var(--texto);font-family:"Atkinson Hyperlegible",Verdana,sans-serif;line-height:1.6}
+header{background:var(--marca);color:var(--sobre);padding:1.5rem 1rem}
+header div,main,footer{max-width:38rem;margin:auto}
+main,footer{padding:1rem}
+h1{font-size:1.9rem;line-height:1.2;margin:0}
+h2{line-height:1.3}
+button,.botao{font:inherit;font-weight:700;padding:.6rem 1rem;border:2px solid var(--marca);border-radius:.5rem;background:var(--marca);color:var(--sobre);cursor:pointer;text-decoration:none;display:inline-block}
+.barra{display:flex;flex-wrap:wrap;gap:.5rem}
+input[type=text]{font:inherit;width:100%;box-sizing:border-box;padding:.6rem;border:2px solid var(--texto);border-radius:.5rem}
+input[type=checkbox]{width:1.3rem;height:1.3rem}
+:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
+details{margin:1rem 0;padding:0 1rem;border:2px solid var(--marca);border-radius:.6rem}
+summary{cursor:pointer;padding:.9rem 0;font-weight:700;font-size:1.15rem}
+.msg{background:var(--balao);border:2px solid var(--marca);border-radius:0 1rem 1rem 1rem;padding:.8rem 1rem;margin:0;max-width:85%}
+a{color:inherit}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<header><div>
+  <h1>É golpe! Proteja-se no WhatsApp e no Pix</h1>
+  <p>Veja as mensagens mais usadas por golpistas e saiba o que fazer.</p>
+</div></header>
+
+<main>
+  <div class="barra" aria-label="Acessibilidade">
+    <button id="menor" aria-label="Diminuir letra">−</button>
+    <button id="maior" aria-label="Aumentar letra">+</button>
+    <button id="contraste">Alto contraste</button>
+    <button id="ouvir">Ouvir ou parar</button>
+  </div>
+
+  <section id="entrada">
+    <h2>Antes de começar</h2>
+    <form id="form">
+      <p><label for="nome">Seu primeiro nome</label>
+      <input type="text" id="nome" required pattern=".*\S.*" autocomplete="given-name"></p>
+      <p><label><input type="checkbox" required> Autorizo registrar meu nome, a data e o horário do acesso para um trabalho da faculdade.</label></p>
+      <button id="entrar">Entrar</button>
+      <p id="aviso" role="status"></p>
+    </form>
+  </section>
+
+  <div id="conteudo" hidden>
+    <h2>Golpes mais comuns</h2>
+    <p>Toque em um golpe para abrir ou fechar.</p>
+    <div id="golpes"></div>
+
+    <section>
+      <h2>Caiu em um golpe? Aja agora</h2>
+      <ol>
+        <li>Abra o aplicativo do banco, conteste o Pix e peça o MED (Mecanismo Especial de Devolução). O prazo é de até 80 dias, mas quanto antes, maior a chance de recuperar o dinheiro.</li>
+        <li>Guarde prints das conversas e o comprovante.</li>
+        <li>Registre um boletim de ocorrência. Muitos estados permitem fazer pela internet.</li>
+        <li>Avise seus familiares e amigos.</li>
+      </ol>
+    </section>
+
+    <section id="opiniao" hidden>
+      <h2>O que você achou?</h2>
+      <a class="botao" id="linkOpiniao" target="_blank" rel="noopener">Dar minha opinião</a>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <p>Projeto de extensão de Gustavo Oliveira Moreira, Análise e Desenvolvimento de Sistemas, UNINTER.</p>
+  <p>Fonte sobre o prazo do MED: <a href="https://agenciabrasil.ebc.com.br/economia/noticia/2026-09/nova-regra-do-pix-amplia-prazo-para-contestar-golpe">Agência Brasil</a>.</p>
+</footer>
+
+<script>
+// 1) Link PRÉ-PREENCHIDO do formulário de acesso
+const LINK_ACESSO = "https://docs.google.com/forms/d/e/1FAIpQLSd2bF2JN-IxE5mJhCk4aI5hpSu-tQVG1YtXBBWDzUoEgeqpqw/viewform?usp=pp_url&entry.2033027750=teste";
+// 2) Link do formulário de opinião
+const LINK_OPINIAO = "https://forms.gle/xQGzADbzeDeq2ppo8";
+
+const golpes = [
+  ["Número novo pedindo dinheiro", "Oi, mãe! Troquei de número. Faz um Pix de R$ 850 pra mim? Te pago amanhã.", "Número desconhecido, foto de alguém da família e muita pressa.", "Ligue para o número antigo da pessoa antes de pagar."],
+  ["Falso atendente do banco", "Aqui é do seu banco. Há uma compra suspeita. Para cancelar, informe sua senha.", "Banco não pede senha nem Pix de teste.", "Encerre a conversa e ligue para o número que está no seu cartão."],
+  ["Roubo do código do WhatsApp", "Mandei um código para você sem querer. Pode me enviar?", "Esse código dá acesso à sua conta.", "Nunca envie. Ative a confirmação em duas etapas, em Configurações e depois Conta."],
+  ["Pix enviado por engano", "Fiz um Pix errado para você. Devolve para esta outra chave?", "Pedem a devolução para uma conta diferente da que enviou.", "Confira o extrato. Se o dinheiro entrou, use só a opção de devolver do próprio Pix."],
+  ["Prêmio com link", "Parabéns, você ganhou! Clique no link e pague só o frete.", "Prêmio de sorteio em que você não se inscreveu.", "Não clique e não pague. Apague a mensagem."]
+];
+
+const $ = id => document.getElementById(id);
+
+$("golpes").innerHTML = golpes.map(([titulo, msg, sinal, acao]) =>
+  `<details><summary>${titulo}</summary><p class="msg">“${msg}”</p>
+  <p><strong>Como perceber:</strong> ${sinal}</p><p><strong>O que fazer:</strong> ${acao}</p></details>`).join("");
+
+if (!LINK_ACESSO) $("aviso").textContent = "Modo de teste: os acessos ainda não estão sendo registrados.";
+if (LINK_OPINIAO) { $("linkOpiniao").href = LINK_OPINIAO; $("opiniao").hidden = false; }
+
+async function registrar(nome) {
+  if (!LINK_ACESSO) return;
+  const url = new URL(LINK_ACESSO);
+  const campo = [...url.searchParams.keys()].find(k => k.startsWith("entry."));
+  if (!campo) throw new Error("link sem o campo entry");
+  await fetch(url.origin + url.pathname.replace("viewform", "formResponse"), {
+    method: "POST", mode: "no-cors", body: new URLSearchParams({ [campo]: nome })
+  });
+}
+
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  $("entrar").disabled = true;
+  try {
+    await registrar($("nome").value.trim());
+    speechSynthesis?.cancel();
+    $("entrada").hidden = true;
+    $("conteudo").hidden = false;
+    scrollTo(0, 0);
+  } catch {
+    $("aviso").textContent = "Não foi possível registrar. Confira sua internet e tente de novo.";
+    $("entrar").disabled = false;
+  }
+};
+
+let letra = 112.5;
+const mudarLetra = passo => {
+  letra = Math.min(175, Math.max(100, letra + passo));
+  document.documentElement.style.fontSize = letra + "%";
+};
+$("maior").onclick = () => mudarLetra(12.5);
+$("menor").onclick = () => mudarLetra(-12.5);
+$("contraste").onclick = () => document.body.classList.toggle("contraste");
+$("ouvir").onclick = () => {
+  if (speechSynthesis.speaking) return speechSynthesis.cancel();
+  const area = $("conteudo").hidden ? $("entrada") : $("conteudo");
+  area.innerText.split("\n").filter(t => t.trim()).forEach(t => {
+    const fala = new SpeechSynthesisUtterance(t);
+    fala.lang = "pt-BR";
+    speechSynthesis.speak(fala);
+  });
+};
+</script>
+</body>
+</html>
